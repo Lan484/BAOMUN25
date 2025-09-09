@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAOMUN Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Navbar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .navbar .logo span {
+    font-weight: 700;
+    font-size: 24px;
+    color: #234982;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin-left: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links li a {
+    text-decoration: none;
+    color: #234982;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: 0.3s;
+  }
+
+  .nav-links li a:hover {
+    color: #dfb33b;
+  }
+
+  /* Contact Box */
+  .contact-box {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    background-color: #234982;
+    color: white;
+    text-align: center;
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  .contact-box.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .contact-box a {
+    color: #dfb33b;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* PDF */
+  #pdf1 {
+    width: 80%;
+    max-width: 1200px;
+    display: block;
+    margin: 40px auto;
+    height: 90vh;
+    border: none;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+  }
+
+  #pdf1.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Download Button */
+  .download-bt {
+     max-width: 500px;
+    margin: 30px auto;
+    text-align: center;
+    }
+
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo"><span>BAOMUN25</span></div>
+  <ul class="nav-links">
+    <li><a href="Commitees.html">Committees</a></li>
+    <li><a href="Learn more.html">Learn more</a></li>
+    <li><a href="index.html">Back</a></li>
+  </ul>
+</nav>
+
+<!-- Contact Box -->
+<div class="contact-box" id="contactBox">
+  Here are some helpful tips on how to be a better delegate: <br>
+</div>
+
+
+<!--PDF download button-->
+<div class="download-bt">
+
+  <a href="Files/BAOMUN HANDBOOK A4.pdf">Download the BAOMUN handbook here</a>
+
+</div>
+
+<!-- PDF -->
+<iframe id="pdf1" src="Files/BAOMUN HANDBOOK.pdf"></iframe>
+
+<script>
+  window.addEventListener('load', () => {
+    const contactBox = document.getElementById('contactBox');
+    const pdf = document.getElementById('pdf1');
+
+    // Show contact box immediately
+    contactBox.classList.add('show');
+
+    // Show PDF slightly after for a nice sequence
+    setTimeout(() => {
+      pdf.classList.add('show');
+    }, 500); // 0.5 second delay
+  });
+</script>
+
+</body>
+</html
